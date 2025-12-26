@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Impostor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;600;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="app">
+        <!-- Screens will be dynamically managed here -->
+        <header>
+            <h1>IMPOSTOR</h1>
+        </header>
+
+        <main id="game-container">
+            <!-- SETUP SCREEN -->
+            <section id="setup-screen" class="screen active">
+                <div class="input-group">
+                    <label for="player-count">Número de Jugadores</label>
+                    <input type="number" id="player-count" min="3" max="20" value="4">
+                </div>
+
+                <div class="input-group">
+                    <label for="impostor-count">Número de Impostores</label>
+                    <input type="number" id="impostor-count" min="1" max="3" value="1">
+                </div>
+
+                <div id="player-names-container">
+                    <!-- Player name inputs will go here -->
+                </div>
+
+                <div class="actions">
+                    <button id="start-btn" class="primary-btn">COMENZAR PARTIDA</button>
+                    <button id="show-words-btn" class="secondary-btn">VER PALABRAS POSIBLES</button>
+                </div>
+            </section>
+
+            <!-- PASS DEVICE SCREEN -->
+            <!-- ... -->
+        </main>
+
+        <!-- WORD GALLERY MODAL -->
+        <div id="gallery-modal" class="modal hidden">
+            <div class="modal-content">
+                <header>
+                    <h2>GALERÍA DE PALABRAS</h2>
+                    <button id="close-gallery-btn" class="close-btn">&times;</button>
+                </header>
+                <div id="gallery-container">
+                    <!-- Categories and words will be rendered here -->
+                </div>
+            </div>
+        </div>
+    </div>
+    <section id="pass-screen" class="screen hidden">
+        <div class="card">
+            <h2>Pasa el móvil a:</h2>
+            <h3 id="current-player-name" class="player-highlight">Jugador 1</h3>
+            <div class="icon-container">
+                🔄
+            </div>
+        </div>
+        <button id="reveal-btn" class="primary-btn">VER ROL</button>
+    </section>
+
+    <!-- REVEAL SCREEN -->
+    <section id="reveal-screen" class="screen hidden">
+        <div class="card secret-card" id="secret-card">
+            <div class="secret-content">
+                <span id="secret-word">PALABRA</span>
+            </div>
+            <p class="instruction">Memoriza tu palabra</p>
+        </div>
+        <button id="hide-btn" class="primary-btn">OCULTAR Y PASAR</button>
+    </section>
+
+    <!-- END SCREEN -->
+    <section id="end-screen" class="screen hidden">
+        <div class="card">
+            <h2 style="margin-bottom: 20px;">¡Roles Asignados!</h2>
+            <p style="font-size: 1.2rem; color: var(--text-muted); margin-bottom: 30px;">
+                Pasen el móvil, discutan y encuentren al impostor.
+            </p>
+        </div>
+        <button id="restart-btn" class="primary-btn"
+            style="margin-top: 20px; background-color: var(--card-bg); border: 1px solid var(--accent);">JUGAR
+            OTRA VEZ</button>
+    </section>
+    </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
